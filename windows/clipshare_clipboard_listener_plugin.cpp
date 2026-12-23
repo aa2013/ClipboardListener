@@ -166,10 +166,47 @@ static HICON GetIconFromExe(const std::wstring& exePath) {
 static std::string HIconToBase64(HICON hIcon) {
 	using namespace Gdiplus;
 
+	// 取图标原始尺寸，取不到时退回系统大图标尺寸
+	int width = GetSystemMetrics(SM_CXICON);
+	int height = GetSystemMetrics(SM_CYICON);
+	ICONINFO iconInfo = {};
+	if (GetIconInfo(hIcon, &iconInfo)) {
+		BITMAP colorBitmap = {};
+		if (iconInfo.hbmColor != nullptr && GetObject(iconInfo.hbmColor, sizeof(colorBitmap), &colorBitmap) != 0) {
+			width = colorBitmap.bmWidth;
+			height = colorBitmap.bmHeight;
+		}
+		if (iconInfo.hbmMask != nullptr) {
+			DeleteObject(iconInfo.hbmMask);
+		}
+		if (iconInfo.hbmColor != nullptr) {
+			DeleteObject(iconInfo.hbmColor);
+		}
+	}
+
+	// 直接 Bitmap(hIcon) 得到的是无透明通道的位图，改用 DrawIconEx 绘制到 32bpp ARGB 位图以保留 alpha
+	Bitmap bitmap(width, height, PixelFormat32bppARGB);
+	if (bitmap.GetLastStatus() != Ok) {
+		return "";
+	}
+	Graphics graphics(&bitmap);
+	if (graphics.GetLastStatus() != Ok) {
+		return "";
+	}
+	graphics.Clear(Color(0, 0, 0, 0));
+	HDC hdc = graphics.GetHDC();
+	if (hdc == nullptr) {
+		return "";
+	}
+	BOOL drawn = DrawIconEx(hdc, 0, 0, hIcon, width, height, 0, nullptr, DI_NORMAL);
+	graphics.ReleaseHDC(hdc);
+	if (!drawn) {
+		return "";
+	}
+
 	IStream* pStream = nullptr;
 	if (CreateStreamOnHGlobal(NULL, TRUE, &pStream) != S_OK) return "";
 
-	Bitmap bitmap(hIcon);
 	CLSID pngClsid;
 	// 获取 PNG 编码器 CLSID
 	UINT num = 0, imgSize = 0;

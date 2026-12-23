@@ -1,3 +1,8 @@
+## 1.4.3
+* Windows 修复：来源应用图标透明背景丢失变黑底的问题
+---
+* Windows fix: Source app icons lost their transparent background and rendered with a black background.
+
 ## 1.4.2
 * Windows 新增：桌面端支持获取选中的文件
 ---
