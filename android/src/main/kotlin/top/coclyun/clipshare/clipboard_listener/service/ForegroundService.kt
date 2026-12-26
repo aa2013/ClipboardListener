@@ -192,6 +192,22 @@ class ForegroundService : Service() {
         Log.d(TAG, "Shizuku binderDead")
         stopShizukuListeningLocally("binder dead")
     }
+
+    /**
+     * 按监听后端同步 Shizuku binder 监听。
+     *
+     * root 监听不依赖 Shizuku，binder 断开不应中断本地监听，因此只在 Shizuku 模式下注册；
+     * 同一服务实例可能先后以不同后端启动，root 模式下需要移除先前注册的监听。
+     */
+    private fun syncShizukuBinderListener() {
+        if (useRoot) {
+            Shizuku.removeBinderReceivedListener(onBinderReceivedListener)
+            Shizuku.removeBinderDeadListener(onBinderDeadListener)
+            return
+        }
+        Shizuku.addBinderReceivedListenerSticky(onBinderReceivedListener)
+        Shizuku.addBinderDeadListener(onBinderDeadListener)
+    }
     //endregion
 
     /**
@@ -241,8 +257,7 @@ class ForegroundService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        Shizuku.addBinderReceivedListenerSticky(onBinderReceivedListener)
-        Shizuku.addBinderDeadListener(onBinderDeadListener)
+        syncShizukuBinderListener()
         createNotify()
         if (!copyAssetToExternalPrivateDir(
                 applicationContext,

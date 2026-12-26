@@ -264,17 +264,25 @@ class ClipshareClipboardListenerPlugin : FlutterPlugin, MethodCallHandler,
     }
 
     /**
-     * Clears local state after Shizuku disconnects or permission is revoked.
+     * Clears Shizuku-backed state after Shizuku disconnects or permission is revoked.
      *
+     * Only helpers bound through Shizuku depend on the binder. Root creates
+     * instances of the local service classes while Shizuku hands out AIDL
+     * proxies, so root helpers are kept regardless of the selected environment.
+     * The listening flag belongs to ForegroundService, which only tears its
+     * listener down when the listener itself runs through Shizuku.
      * Remote user services may already be invalid, so this path avoids calling
      * APIs that require a live binder and only notifies Dart about availability.
      */
     fun handleShizukuUnavailable(reason: String) {
         Log.w(TAG, "Shizuku unavailable: $reason")
-        listening = false
         commandRunnerBinding = false
-        commandRunnerService = null
-        latestWriteClipboardPkgService = null
+        if (commandRunnerService !is CommandRunnerService) {
+            commandRunnerService = null
+        }
+        if (latestWriteClipboardPkgService !is LatestWriteClipboardPkgService) {
+            latestWriteClipboardPkgService = null
+        }
         if (currentEnv == EnvironmentType.shizuku) {
             currentEnv = null
         }
@@ -410,6 +418,7 @@ class ClipshareClipboardListenerPlugin : FlutterPlugin, MethodCallHandler,
     private fun onCheckIsRunningCalled(call: MethodCall, result: Result) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             result.success(true)
+            return
         }
         result.success(listening)
     }

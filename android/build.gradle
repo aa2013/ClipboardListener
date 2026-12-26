@@ -58,6 +58,8 @@ android {
     }
 
     testOptions {
+        // 单元测试会触达 android.util.Log 与 AIDL Stub，没有 Android 运行时时让框架调用按默认值返回
+        unitTests.returnDefaultValues = true
         unitTests.all {
             useJUnitPlatform()
 
