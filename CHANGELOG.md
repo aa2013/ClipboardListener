@@ -1,3 +1,8 @@
+## 1.4.4
+* Android 调整：构建迁移到 built-in Kotlin 兼容的 Gradle 配置，移除独立 KGP 声明与 `kotlinOptions`，改用顶层 `kotlin { compilerOptions }`（要求 Flutter 3.44+），兼容 AGP 9 的 built-in Kotlin 与 Flutter 旧版 legacy 模式
+---
+* Android change: Migrated the Android build to the built-in Kotlin compatible Gradle config. The standalone KGP declaration and `kotlinOptions` are removed in favor of a top-level `kotlin { compilerOptions }` block (requires Flutter 3.44+), staying compatible with both AGP 9 built-in Kotlin and Flutter's legacy mode.
+
 ## 1.4.3
 * Windows 修复：来源应用图标透明背景丢失变黑底的问题
 ---
