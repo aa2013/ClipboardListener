@@ -82,9 +82,7 @@ static void clipshare_clipboard_listener_plugin_handle_method_call(
   }
   else if(strcmp(method, kPasteToPreviousWindow) == 0)
   {
-      FlValue *key_delay_ms_value = fl_value_lookup_string(args, "keyDelayMs");
-      int64_t delay_ms = fl_value_get_int(key_delay_ms_value);
-      response = pasteToPreviousWindow(self, delay_ms);
+      response = pasteToPreviousWindow(self);
   }
   else
   {
@@ -505,19 +503,24 @@ static void stopForegroundWindowListener(ClipshareClipboardListenerPlugin *self)
     self->x11_root_window = nullptr;
 }
 
-static gboolean activateAndPaste(ClipshareClipboardListenerPlugin *self, int64_t dealyMs) {
+// 激活记录的上一个前台窗口并向其注入 Ctrl+V；返回是否找到目标窗口并完成注入。
+static gboolean activateAndPaste(ClipshareClipboardListenerPlugin *self) {
     Display* display;
     if(!activeWindow(self->previous_window, &display)){
         return false;
     }
     // 延迟等待窗口真正获得焦点
-    usleep(dealyMs * 1000);
+    const int pasteFocusDelayMs = 100;
+    usleep(pasteFocusDelayMs * 1000);
     send_ctrl_v(display);
     XCloseDisplay(display);
     return true;
 }
-static FlMethodResponse *pasteToPreviousWindow(ClipshareClipboardListenerPlugin *self, int64_t delayMs)
+
+// 返回结果名供 Dart 端 PasteResult.parse 解析
+static FlMethodResponse *pasteToPreviousWindow(ClipshareClipboardListenerPlugin *self)
 {
-    g_autoptr(FlValue) result = fl_value_new_bool(activateAndPaste(self, delayMs));
+    const gboolean ok = activateAndPaste(self);
+    g_autoptr(FlValue) result = fl_value_new_string(ok ? "success" : "noTargetWindow");
     return FL_METHOD_RESPONSE(fl_method_success_response_new(result));
 }

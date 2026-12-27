@@ -159,15 +159,16 @@ public class ClipshareClipboardListenerPlugin: NSObject, FlutterPlugin {
         )
     }
 
+    // 返回结果名供 Dart 端 PasteResult.parse 解析
     private func pasteToPreviousWindow(result: @escaping FlutterResult){
         guard let app = previousApp else {
-            result(false)
+            result("noTargetWindow")
             return
         }
         // 激活前台应用
         app.activate(options: [.activateAllWindows])
         sendPasteShortcut()
-        result(true)
+        result("success")
     }
 
     //模拟 粘贴事件

@@ -225,7 +225,7 @@ class ClipboardManager {
   /// not expose a stable global foreground-window handle to regular clients.
   Future<PasteResult> pasteToPreviousWindow() async {
     if (!Platform.isWindows && !Platform.isMacOS && !Platform.isLinux) return PasteResult.success;
-    final value = await _channel.invokeMethod<String>(kPasteToPreviousWindow);
+    final value = await _channel.invokeMethod<String>(kPasteToPreviousWindow, <String, dynamic>{});
     return PasteResult.parse(value ?? PasteResult.unknown.name);
   }
 

@@ -1,3 +1,14 @@
+## 1.4.6
+* Linux 修复：`pasteToPreviousWindow` 读取不存在的 `keyDelayMs` 参数触发 FlValue 断言（`self->type == FL_VALUE_TYPE_MAP` / `self != nullptr`），改为使用固定等待时长
+* Linux 修复：`pasteToPreviousWindow` 返回 bool 导致 Dart 端 `invokeMethod<String>` 类型转换异常，改为返回 `PasteResult` 结果名
+* macOS 修复：`pasteToPreviousWindow` 返回 bool 导致 Dart 端类型转换异常，改为返回 `PasteResult` 结果名
+* Dart 调整：`pasteToPreviousWindow` 显式传递空参数表，避免平台侧把 null args 当作 Map 使用
+---
+* Linux fix: `pasteToPreviousWindow` read the nonexistent `keyDelayMs` argument, tripping FlValue assertions (`self->type == FL_VALUE_TYPE_MAP` / `self != nullptr`); it now uses a fixed focus delay.
+* Linux fix: `pasteToPreviousWindow` returned a bool, so the Dart side's `invokeMethod<String>` cast failed; it now returns a `PasteResult` name.
+* macOS fix: `pasteToPreviousWindow` returned a bool, so the Dart side's cast failed; it now returns a `PasteResult` name.
+* Dart change: `pasteToPreviousWindow` now passes an explicit empty argument map so platform code never treats null args as a map.
+
 ## 1.4.5
 * Windows 修复：源码文件由 GBK 转为 UTF-8 编码，修复在启用 `/utf-8` 编译选项的宿主工程下触发 C4828 报错
 ---

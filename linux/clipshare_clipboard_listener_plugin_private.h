@@ -21,7 +21,7 @@ static FlMethodResponse *startListening(ClipshareClipboardListenerPlugin *self, 
 static FlMethodResponse *stopListening(ClipshareClipboardListenerPlugin *self, FlValue *args);
 static FlMethodResponse *checkIsRunning(ClipshareClipboardListenerPlugin *self, FlValue *args);
 static FlMethodResponse *copyData(ClipshareClipboardListenerPlugin *self, const gchar *type, const gchar *content);
-static FlMethodResponse *pasteToPreviousWindow(ClipshareClipboardListenerPlugin *self, int64_t delayMs);
+static FlMethodResponse *pasteToPreviousWindow(ClipshareClipboardListenerPlugin *self);
 static void sendClipboardData(ClipshareClipboardListenerPlugin *plugin, const gchar *type, const gchar *content);
 static void onWaylandClipboardChanged(GObject *owner, const gchar *type, const gchar *content);
 static void notifyForegroundChanged(ClipshareClipboardListenerPlugin *self, gboolean is_self);
