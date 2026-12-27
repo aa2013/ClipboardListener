@@ -3,7 +3,7 @@
 #include <flutter/plugin_registrar_windows.h>
 #include <flutter/standard_method_codec.h>
 
-#pragma warning(disable : 4334)  // ½ûÓÃ¾¯¸æ£º32 Î»ÒÆÎ»µÄ½á¹û±»ÒşÊ½×ª»»Îª 64 Î»(ÊÇ·ñÏ£Íû½øĞĞ 64 Î»ÒÆÎ»?) 
+#pragma warning(disable : 4334)  // ç¦ç”¨è­¦å‘Šï¼š32 ä½ç§»ä½çš„ç»“æœè¢«éšå¼è½¬æ¢ä¸º 64 ä½(æ˜¯å¦å¸Œæœ›è¿›è¡Œ 64 ä½ç§»ä½?) 
 
 namespace {
 	class ListeningHiddenWindow {
@@ -62,7 +62,7 @@ namespace {
         DestroyWindow(hwnd_);
     }
 
-	// ¿ªÊ¼ÏûÏ¢Ñ­»·µÄº¯Êı
+	// å¼€å§‹æ¶ˆæ¯å¾ªç¯çš„å‡½æ•°
 	void ListeningHiddenWindow::RunMessageLoop() {
 		MSG msg;
 		while (GetMessage(&msg, NULL, 0, 0)) {
@@ -72,19 +72,19 @@ namespace {
 		}
 	}
 
-	// ´°¿Ú¹ı³Ìº¯Êı
+	// çª—å£è¿‡ç¨‹å‡½æ•°
 	LRESULT ListeningHiddenWindow::ListeningHiddenWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam,
 		LPARAM lParam) {
 		ListeningHiddenWindow* pThis = nullptr;
 
 		if (uMsg == WM_NCCREATE) {
-			// ÔÚ´´½¨Ê±£¬½« `this` Ö¸ÕëÓë´°¿Ú¾ä±ú°ó¶¨
+			// åœ¨åˆ›å»ºæ—¶ï¼Œå°† `this` æŒ‡é’ˆä¸çª—å£å¥æŸ„ç»‘å®š
 			CREATESTRUCT* pCreate = reinterpret_cast<CREATESTRUCT*>(lParam);
 			pThis = reinterpret_cast<ListeningHiddenWindow*>(pCreate->lpCreateParams);
 			SetWindowLongPtr(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(pCreate->lpCreateParams));
 		}
 		else {
-			// ´Ó´°¿ÚµÄÓÃ»§Êı¾İÖĞ»ñÈ¡ `this` Ö¸Õë
+			// ä»çª—å£çš„ç”¨æˆ·æ•°æ®ä¸­è·å– `this` æŒ‡é’ˆ
 			pThis = reinterpret_cast<ListeningHiddenWindow*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
 		}
 

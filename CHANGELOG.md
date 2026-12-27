@@ -1,3 +1,8 @@
+## 1.4.5
+* Windows 修复：源码文件由 GBK 转为 UTF-8 编码，修复在启用 `/utf-8` 编译选项的宿主工程下触发 C4828 报错
+---
+* Windows fix: Converted source files from GBK to UTF-8 encoding, fixing C4828 errors when compiled by a host project with the `/utf-8` flag.
+
 ## 1.4.4
 * Android 调整：构建迁移到 built-in Kotlin 兼容的 Gradle 配置，移除独立 KGP 声明与 `kotlinOptions`，改用顶层 `kotlin { compilerOptions }`（要求 Flutter 3.44+），兼容 AGP 9 的 built-in Kotlin 与 Flutter 旧版 legacy 模式
 ---
