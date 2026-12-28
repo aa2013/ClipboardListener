@@ -34,7 +34,7 @@
 
 ```yaml
 dependencies:
-  clipshare_clipboard_listener: ^1.4.6
+  clipshare_clipboard_listener: ^1.4.7
 ```
 
 ### 用法

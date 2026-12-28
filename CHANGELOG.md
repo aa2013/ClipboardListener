@@ -1,3 +1,8 @@
+## 1.4.7
+* Windows 修复：`listening_hidden_window.cpp` 缺少 UTF-8 BOM，在默认代码页(936)下编译触发 C4819，且中文注释误解码吞掉换行导致后续声明丢失报 C2065
+---
+* Windows fix: `listening_hidden_window.cpp` was missing a UTF-8 BOM, triggering C4819 under the default code page (936), with GBK mis-decoding of Chinese comments swallowing a newline and dropping the following declaration (C2065).
+
 ## 1.4.6
 * Linux 修复：`pasteToPreviousWindow` 读取不存在的 `keyDelayMs` 参数触发 FlValue 断言（`self->type == FL_VALUE_TYPE_MAP` / `self != nullptr`），改为使用固定等待时长
 * Linux 修复：`pasteToPreviousWindow` 返回 bool 导致 Dart 端 `invokeMethod<String>` 类型转换异常，改为返回 `PasteResult` 结果名
